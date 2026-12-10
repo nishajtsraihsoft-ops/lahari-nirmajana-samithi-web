@@ -25,6 +25,7 @@ const GALLERY_FILES = [
 
 export const galleryImages = GALLERY_FILES.map((fileName, index) => ({
   id: `gal-${index + 1}`,
+  number: index + 1,
   image: `/gallery/${fileName}`
 }));
 

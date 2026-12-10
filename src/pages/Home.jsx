@@ -346,7 +346,7 @@ const Home = ({ onOpenJoinModal }) => {
             <div>
               <div className="relative aspect-16/10 overflow-hidden bg-gray-100">
                 <img
-                  src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80"
+                  src="/Home/campus-anti-drug-vigilance.jpg"
                   alt="Campus Anti-Drug Vigilance Initiative"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -370,13 +370,24 @@ const Home = ({ onOpenJoinModal }) => {
                 </p>
               </div>
             </div>
-            <div className="p-6 sm:p-7 pt-0">
+            <div className="px-6 sm:px-7 py-4 border-t border-gray-100 flex items-center justify-between bg-blue-50/20">
+              <div className="flex items-center gap-2.5">
+                <span className="w-9 h-9 rounded-xl bg-blue-50 text-themeBlue flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform duration-300">
+                  <GraduationCap className="w-4 h-4" />
+                </span>
+                <span className="w-9 h-9 rounded-xl bg-blue-50 text-themeBlue flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform duration-300 delay-75">
+                  <ShieldCheck className="w-4 h-4" />
+                </span>
+                <span className="w-9 h-9 rounded-xl bg-blue-50 text-themeBlue flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform duration-300 delay-150">
+                  <Users className="w-4 h-4" />
+                </span>
+              </div>
               <Link
                 to="/activities"
-                className="w-full py-3 px-4 rounded-xl border-2 border-themeBlue/20 text-themeBlue hover:bg-themeBlue hover:text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 group/btn"
+                aria-label="Explore Campus Anti-Drug Vigilance Initiative"
+                className="w-9 h-9 rounded-full bg-themeBlue/10 hover:bg-themeBlue text-themeBlue hover:text-white flex items-center justify-center transition-all duration-200 group/btn"
               >
-                <span>Read Full Campaign Details</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
               </Link>
             </div>
           </div>
@@ -386,16 +397,13 @@ const Home = ({ onOpenJoinModal }) => {
             <div>
               <div className="relative aspect-16/10 overflow-hidden bg-gray-100">
                 <img
-                  src="https://images.unsplash.com/photo-1569437061241-a848be43cc82?auto=format&fit=crop&w=800&q=80"
+                  src="/Home/padayorukkam-mass-action-camp.jpg"
                   alt="Padayorukkam Mass Action Camp"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
                 <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-themeGreen text-white shadow-md">
                   Statewide Mobilization
-                </span>
-                <span className="absolute bottom-3 left-3.5 text-[10px] text-white/95 font-mono px-2.5 py-0.5 rounded-md bg-black/60 backdrop-blur-xs">
-                  Panakkad to Collectorate
                 </span>
               </div>
               <div className="p-6 sm:p-7 space-y-3 text-left">
@@ -410,13 +418,24 @@ const Home = ({ onOpenJoinModal }) => {
                 </p>
               </div>
             </div>
-            <div className="p-6 sm:p-7 pt-0">
+            <div className="px-6 sm:px-7 py-4 border-t border-gray-100 flex items-center justify-between bg-green-50/20">
+              <div className="flex items-center gap-2.5">
+                <span className="w-9 h-9 rounded-xl bg-green-50 text-themeGreen flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform duration-300">
+                  <Megaphone className="w-4 h-4" />
+                </span>
+                <span className="w-9 h-9 rounded-xl bg-green-50 text-themeGreen flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform duration-300 delay-75">
+                  <Users className="w-4 h-4" />
+                </span>
+                <span className="w-9 h-9 rounded-xl bg-green-50 text-themeGreen flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform duration-300 delay-150">
+                  <Award className="w-4 h-4" />
+                </span>
+              </div>
               <Link
                 to="/activities"
-                className="w-full py-3 px-4 rounded-xl border-2 border-themeGreen/20 text-themeGreen hover:bg-themeGreen hover:text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 group/btn"
+                aria-label="Explore Padayorukkam Mass Action Camp"
+                className="w-9 h-9 rounded-full bg-themeGreen/10 hover:bg-themeGreen text-themeGreen hover:text-white flex items-center justify-center transition-all duration-200 group/btn"
               >
-                <span>Read Full Campaign Details</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
               </Link>
             </div>
           </div>
@@ -426,16 +445,13 @@ const Home = ({ onOpenJoinModal }) => {
             <div>
               <div className="relative aspect-16/10 overflow-hidden bg-gray-100">
                 <img
-                  src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=800&q=80"
+                  src="/Home/kottakkunnu-civic-action-protest.jpg"
                   alt="Kottakkunnu Civic Action Protest"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
                 <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-themeRed text-white shadow-md">
                   Substance Control
-                </span>
-                <span className="absolute bottom-3 left-3.5 text-[10px] text-white/95 font-mono px-2.5 py-0.5 rounded-md bg-black/60 backdrop-blur-xs">
-                  Kottakkunnu, Malappuram
                 </span>
               </div>
               <div className="p-6 sm:p-7 space-y-3 text-left">
@@ -450,13 +466,24 @@ const Home = ({ onOpenJoinModal }) => {
                 </p>
               </div>
             </div>
-            <div className="p-6 sm:p-7 pt-0">
+            <div className="px-6 sm:px-7 py-4 border-t border-gray-100 flex items-center justify-between bg-red-50/20">
+              <div className="flex items-center gap-2.5">
+                <span className="w-9 h-9 rounded-xl bg-red-50 text-themeRed flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform duration-300">
+                  <HandHeart className="w-4 h-4" />
+                </span>
+                <span className="w-9 h-9 rounded-xl bg-red-50 text-themeRed flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform duration-300 delay-75">
+                  <ShieldCheck className="w-4 h-4" />
+                </span>
+                <span className="w-9 h-9 rounded-xl bg-red-50 text-themeRed flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform duration-300 delay-150">
+                  <HeartPulse className="w-4 h-4" />
+                </span>
+              </div>
               <Link
                 to="/activities"
-                className="w-full py-3 px-4 rounded-xl border-2 border-themeRed/20 text-themeRed hover:bg-themeRed hover:text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 group/btn"
+                aria-label="Explore Kottakkunnu Civic Action Protest"
+                className="w-9 h-9 rounded-full bg-themeRed/10 hover:bg-themeRed text-themeRed hover:text-white flex items-center justify-center transition-all duration-200 group/btn"
               >
-                <span>Read Full Campaign Details</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
               </Link>
             </div>
           </div>
@@ -504,14 +531,14 @@ const Home = ({ onOpenJoinModal }) => {
             </div>
           </div>
 
-          {/* Cards Grid: 1 col on mobile, 2 on tablet, 3 on desktop */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
+          {/* Cards Grid: 1 col on mobile, 2 on tablet and desktop */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
             
             {/* Story Card 1 - Statewide Action */}
             <article className="group bg-white rounded-2xl sm:rounded-3xl border border-gray-100/90 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden">
               <div className="relative aspect-16/10 overflow-hidden bg-gray-100">
                 <img
-                  src="/gallery/1.jpeg"
+                  src="/Home/statewide-action-movement.jpg"
                   alt="Statewide Mass Mobilization by Lahari Nirmjana Samithi"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
@@ -559,7 +586,7 @@ const Home = ({ onOpenJoinModal }) => {
             <article className="group bg-white rounded-2xl sm:rounded-3xl border border-gray-100/90 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden">
               <div className="relative aspect-16/10 overflow-hidden bg-gray-100">
                 <img
-                  src="/gallery/16.jpeg"
+                  src="/Home/campus-vigilance-movement.jpg"
                   alt="Campus Anti-Drug Seminar and Awareness Class"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
@@ -598,54 +625,6 @@ const Home = ({ onOpenJoinModal }) => {
                   </Link>
                   <span className="text-[10px] text-gray-600 font-semibold uppercase tracking-wider">
                     Youth Focus
-                  </span>
-                </div>
-              </div>
-            </article>
-
-            {/* Story Card 3 - Free Counseling & Helpline */}
-            <article className="group bg-white rounded-2xl sm:rounded-3xl border border-gray-100/90 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden md:col-span-2 lg:col-span-1">
-              <div className="relative aspect-16/10 overflow-hidden bg-gray-100">
-                <img
-                  src="/gallery/23.jpeg"
-                  alt="Counseling and Family Rehabilitation Guidance"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-themeGreen text-white shadow-md inline-flex items-center gap-1">
-                    <HeartHandshake className="w-3 h-3" />
-                    <span>Free Counseling</span>
-                  </span>
-                </div>
-                <div className="absolute bottom-3 left-3 sm:left-4 right-3 text-white">
-                  <span className="text-[10px] sm:text-[11px] font-semibold text-gray-200 uppercase tracking-widest block">
-                    24x7 Helpline &bull; പുനരധിവാസം
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <h3 className="text-base sm:text-lg font-bold text-gray-900 group-hover:text-themeGreen transition-colors leading-snug">
-                    കുടുംബങ്ങൾക്ക് ആശ്വാസമായി കൗൺസിലിംഗും സഹായവും
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-gray-600 font-malayalam leading-relaxed">
-                    ലഹരിക്കടിമപ്പെട്ടവർക്കും അവരുടെ കുടുംബങ്ങൾക്കും രഹസ്യസ്വഭാവത്തോടെ സൗജന്യ കൗൺസിലിംഗും വിദഗ്ദ്ധ ചികിത്സാ മാർഗ്ഗനിർദ്ദേശങ്ങളും.
-                  </p>
-                </div>
-
-                <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
-                  <a
-                    href="tel:+919567555661"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-themeGreen hover:text-themeGreen-hover group/link py-1"
-                  >
-                    <PhoneCall className="w-3.5 h-3.5" />
-                    <span>Call Helpline: 95675 55661</span>
-                  </a>
-                  <span className="text-[10px] text-gray-600 font-semibold uppercase tracking-wider">
-                    24x7 Support
                   </span>
                 </div>
               </div>

@@ -1,16 +1,26 @@
 import React, { useState, useEffect } from 'react';
-import { X, ChevronLeft, ChevronRight, ImageIcon } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { X, ImageIcon } from 'lucide-react';
 import { galleryImages } from '../data/gallery';
 import SEO from '../components/SEO';
 
 // Individual gallery image card with skeleton placeholder and smooth fade-in
-const GalleryItem = ({ img, idx, onClick }) => {
+const GalleryItem = ({ img, onClick }) => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   return (
     <div
       onClick={onClick}
-      className="group relative rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-100 shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer active:scale-98"
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      aria-label={`Open image ${img.number}`}
+      className="group relative rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-100 shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer active:scale-98 focus:outline-none focus:ring-2 focus:ring-themeBlue"
     >
       <div className="w-full aspect-[3/2] overflow-hidden bg-slate-100 relative">
         {/* Shimmer skeleton placeholder */}
@@ -34,38 +44,35 @@ const GalleryItem = ({ img, idx, onClick }) => {
 };
 
 const Gallery = () => {
-  const [activeImageIndex, setActiveImageIndex] = useState(null);
-  const [lightboxLoaded, setLightboxLoaded] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [modalLoaded, setModalLoaded] = useState(false);
+  const [isZoomed, setIsZoomed] = useState(false);
 
   useEffect(() => {
-    // Reset lightbox loaded state on image change
-    setLightboxLoaded(false);
-  }, [activeImageIndex]);
+    setModalLoaded(false);
+    setIsZoomed(false);
+  }, [selectedImage]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (activeImageIndex === null) return;
-      if (e.key === 'Escape') setActiveImageIndex(null);
-      if (e.key === 'ArrowLeft') {
-        setActiveImageIndex((prev) => (prev > 0 ? prev - 1 : galleryImages.length - 1));
-      }
-      if (e.key === 'ArrowRight') {
-        setActiveImageIndex((prev) => (prev < galleryImages.length - 1 ? prev + 1 : 0));
-      }
+      if (!selectedImage) return;
+      if (e.key === 'Escape') setSelectedImage(null);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeImageIndex]);
+  }, [selectedImage]);
 
-  const handlePrev = (e) => {
-    e.stopPropagation();
-    setActiveImageIndex((prev) => (prev > 0 ? prev - 1 : galleryImages.length - 1));
-  };
-
-  const handleNext = (e) => {
-    e.stopPropagation();
-    setActiveImageIndex((prev) => (prev < galleryImages.length - 1 ? prev + 1 : 0));
-  };
+  // Prevent background scrolling when image zoom modal is open
+  useEffect(() => {
+    if (selectedImage) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedImage]);
 
   return (
     <div className="bg-[#ECEFF1]/70 py-5 sm:py-8 lg:py-10 px-2.5 sm:px-6 lg:px-8 min-h-screen selection:bg-themeBlue selection:text-white flex flex-col justify-start">
@@ -82,82 +89,69 @@ const Gallery = () => {
           "url": "https://www.laharinirmarjanasamithi.com/gallery"
         }}
       />
-      
+
       {/* =========================================================================
           BOX-TYPE CONTAINER (Seamless Editorial Frame, Pure Images List)
          ========================================================================= */}
       <div className="max-w-7xl w-full mx-auto bg-white shadow-xl sm:shadow-2xl rounded-2xl sm:rounded-3xl border border-slate-200/80 overflow-hidden p-4 sm:p-7 lg:p-10">
-        
         {/* Images Grid (4 in a row on Desktop, 3 on Tablet, 2 on Mobile) */}
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-6">
           {galleryImages.map((img, idx) => (
             <GalleryItem
               key={img.id || idx}
               img={img}
-              idx={idx}
-              onClick={() => setActiveImageIndex(idx)}
+              onClick={() => setSelectedImage(img)}
             />
           ))}
         </div>
-
       </div>
 
-      {/* Fullscreen Lightbox Modal (Pure Image, No Text) */}
-      {activeImageIndex !== null && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/90 backdrop-blur-md animate-fadeIn"
-          onClick={() => setActiveImageIndex(null)}
-        >
-          {/* Close button */}
-          <button
-            onClick={() => setActiveImageIndex(null)}
-            aria-label="Close image viewer"
-            className="absolute top-3 right-3 sm:top-5 sm:right-5 z-50 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white transition-colors shadow-lg cursor-pointer"
-          >
-            <X className="w-6 h-6" />
-          </button>
-
-          {/* Previous button */}
-          <button
-            onClick={handlePrev}
-            aria-label="Previous image"
-            className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-black/60 hover:bg-black/90 text-white transition-colors shadow-lg cursor-pointer"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-
-          {/* Next button */}
-          <button
-            onClick={handleNext}
-            aria-label="Next image"
-            className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-black/60 hover:bg-black/90 text-white transition-colors shadow-lg cursor-pointer"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-
-          {/* Image Display with Loader */}
+      {/* Individual Responsive Image Zoom Modal (Rendered in Portal above Navbar & ScrollToTop) */}
+      {selectedImage &&
+        createPortal(
           <div
-            className="relative max-w-5xl max-h-[92vh] flex items-center justify-center min-w-[280px] min-h-[220px]"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-white overflow-auto"
+            onClick={() => setSelectedImage(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Zoomed image view"
           >
-            {/* Lightbox spinner while downloading high-res image */}
-            {!lightboxLoaded && (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-10 h-10 border-3 border-white/20 border-t-white rounded-full animate-spin" />
-              </div>
-            )}
-            <img
-              src={galleryImages[activeImageIndex].image}
-              alt=""
-              onLoad={() => setLightboxLoaded(true)}
-              className={`w-auto h-auto max-w-full max-h-[90vh] object-contain rounded-xl sm:rounded-2xl shadow-2xl transition-opacity duration-300 ${
-                lightboxLoaded ? 'opacity-100' : 'opacity-0'
+            {/* Image Container with Smooth Zoom-In & Top-Right Close Button */}
+            <div
+              className={`relative inline-flex items-center justify-center max-w-full max-h-full transition-transform duration-300 ease-out ${
+                isZoomed ? 'scale-125 sm:scale-150' : 'scale-100'
               }`}
-            />
-          </div>
-        </div>
-      )}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {!modalLoaded && (
+                <div className="w-10 h-10 border-3 border-slate-200 border-t-themeBlue rounded-full animate-spin" />
+              )}
 
+              {/* Close button at top-right corner of the image */}
+              {modalLoaded && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedImage(null)}
+                  aria-label="Close image"
+                  className="absolute top-2 right-2 sm:top-3 sm:right-3 z-20 p-2 rounded-full bg-black/65 hover:bg-black/90 text-white transition-colors shadow-lg cursor-pointer"
+                >
+                  <X className="w-4 h-4 sm:w-5 sm:h-5" />
+                </button>
+              )}
+
+              <img
+                src={selectedImage.image}
+                alt=""
+                onLoad={() => setModalLoaded(true)}
+                onClick={() => setIsZoomed((prev) => !prev)}
+                className={`block w-auto h-auto max-w-[92vw] sm:max-w-[88vw] max-h-[85vh] sm:max-h-[90vh] object-contain rounded-xl sm:rounded-2xl shadow-2xl transition-opacity duration-300 ${
+                  modalLoaded ? 'opacity-100' : 'opacity-0'
+                } ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
+              />
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };

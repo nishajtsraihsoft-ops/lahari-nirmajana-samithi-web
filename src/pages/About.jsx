@@ -295,8 +295,12 @@ const About = ({ onOpenJoinModal }) => {
 
               {/* Leader Row 1: Ubaidulla MLA */}
               <div className="flex items-start gap-3.5 p-3 rounded-lg hover:bg-slate-50 transition-colors border-b border-slate-100 pb-4">
-                <div className="w-14 h-14 rounded bg-slate-200 shrink-0 overflow-hidden border border-slate-300 flex items-center justify-center text-slate-600 font-bold text-xs">
-                  <Users className="w-6 h-6 text-slate-400" />
+                <div className="w-14 h-14 rounded bg-slate-100 shrink-0 overflow-hidden border border-slate-300 shadow-2xs">
+                  <img
+                    src="/leaders/Ubaidulla_MLA.jpg"
+                    alt="ഉബൈദുള്ള (എം.എൽ.എ)"
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
                 <div className="min-w-0 space-y-1">
                   <h4 className="text-sm font-bold text-slate-900 font-malayalam leading-tight">

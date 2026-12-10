@@ -432,9 +432,6 @@ const Activities = ({ onOpenJoinModal }) => {
                       loading="lazy"
                       onError={(e) => { e.currentTarget.src = '/hero-image.png'; }}
                     />
-                    <div className="absolute top-3 left-3 bg-[#E53935] text-white text-[10px] font-black uppercase px-2.5 py-1 rounded shadow-xs">
-                      {activity.badge || 'LNS Action'}
-                    </div>
                   </div>
 
                   {/* Body Content */}
@@ -446,30 +443,7 @@ const Activities = ({ onOpenJoinModal }) => {
                     <p className="text-xs sm:text-sm text-slate-600 font-malayalam leading-relaxed">
                       {activity.description}
                     </p>
-
-                    <div className="pt-2 flex flex-wrap gap-2 text-[11px] font-semibold">
-                      <span className="bg-slate-100 text-slate-700 px-2.5 py-1 rounded border border-slate-200 font-malayalam">
-                        ലക്ഷ്യവിഭാഗം: {activity.targetAudience}
-                      </span>
-                      {activity.impact && (
-                        <span className="bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded border border-emerald-200 font-malayalam">
-                          {activity.impact}
-                        </span>
-                      )}
-                    </div>
                   </div>
-                </div>
-
-                {/* Footer Action */}
-                <div className="p-5 pt-0">
-                  <button
-                    type="button"
-                    onClick={onOpenJoinModal}
-                    className="w-full bg-[#262C38] hover:bg-slate-900 text-white text-xs font-black uppercase tracking-wider py-2.5 rounded transition-colors flex items-center justify-center gap-1.5"
-                  >
-                    <span>SUPPORT THIS ACTIVITY</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
                 </div>
               </div>
             ))}

@@ -66,19 +66,19 @@ export const leaders = [
     bio: 'ലഹരി നിർമ്മാർജന സമിതി സംസ്ഥാന കമ്മിറ്റിയുടെ ട്രഷററായി സാമ്പത്തിക കാര്യങ്ങളും സംഘടനാ പ്രവർത്തനങ്ങളും നയിക്കുന്നു.',
     term: 'State Treasurer'
   },
-  // 5. Syed Fazal Jifri Thangal - President, Malappuram East District
+  // 5. Syed Fazal Jifri Thangal - State Vice President & President, Malappuram East District
   {
     id: 'lead-5',
     name: 'സയ്യിദ് ഫസൽ ജിഫ്രി തങ്ങൾ',
     englishName: 'Syed Fazal Jifri Thangal',
-    designation: 'ജില്ലാ പ്രസിഡന്റ്, മലപ്പുറം ഈസ്റ്റ്',
-    englishDesignation: 'President, LNS Malappuram East District Committee',
+    designation: 'ജില്ലാ പ്രസിഡന്റ് (മലപ്പുറം ഈസ്റ്റ്) & സംസ്ഥാന വൈസ് പ്രസിഡന്റ്',
+    englishDesignation: 'State Vice President & President, LNS Malappuram East',
     committee: 'Malappuram East',
     category: 'malappuram-east',
     district: 'മലപ്പുറം ഈസ്റ്റ് (Malappuram East)',
     image: '/leaders/Syed_Fazal_Jifri_Thangal_President_Lahari_Nirmarjana_Samithi_LNS_Malappuram_East_District_Committee.png',
-    bio: 'ലഹരി നിർമ്മാർജന സമിതി മലപ്പുറം ഈസ്റ്റ് ജില്ലാ കമ്മിറ്റി പ്രസിഡന്റ്. ജില്ലാതല ലഹരിവിരുദ്ധ കാമ്പയിനുകൾക്ക് നേതൃത്വം നൽകുന്നു.',
-    term: 'District President'
+    bio: 'ലഹരി നിർമ്മാർജന സമിതി സംസ്ഥാന വൈസ് പ്രസിഡന്റും മലപ്പുറം ഈസ്റ്റ് ജില്ലാ കമ്മിറ്റി പ്രസിഡന്റുമാണ്. സംസ്ഥാന-ജില്ലാതല ലഹരിവിരുദ്ധ കാമ്പയിനുകൾക്ക് നേതൃത്വം നൽകുന്നു.',
+    term: 'State Vice President & District President'
   },
   // 6. P.P. Abubacker Manu Edavanna - General Secretary, Malappuram East District
   {
